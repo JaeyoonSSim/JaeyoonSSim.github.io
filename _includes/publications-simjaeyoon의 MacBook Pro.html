@@ -1,0 +1,696 @@
+<!-- Publications -->
+<script src="/main.js" defer></script>
+
+<script>
+  function filterPublications(type, btnElement) {
+    // 1. 모든 필터 버튼의 active 클래스 제거 및 클릭한 버튼에 active 추가
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    btnElement.classList.add('active');
+  
+    // 2. 모든 논문 아이템 가져오기
+    const items = document.querySelectorAll('.pub-item');
+  
+    // 3. 필터링 로직 수행
+    items.forEach(item => {
+      const isFirstAuthor = item.getAttribute('data-first-author') === 'true';
+  
+      if (type === 'all') {
+        item.style.display = ''; // 기본 디스플레이 상태로 복원
+      } else if (type === 'first') {
+        if (isFirstAuthor) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none'; // 1저자가 아니면 숨김
+        }
+      }
+    });
+  }
+</script>
+
+<style>
+  .filter-btn {
+    border-radius: 20px !important;
+    padding: 6px 20px !important;
+    font-weight: 600;
+    border: 1.5px solid rgb(24, 46, 112);
+    color: #ffffff;
+    background-color: transparent;
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .filter-btn.active, .filter-btn:hover {
+    background-color: rgb(24, 46, 112)!important;
+    color: #ffffff !important;
+  }
+</style>
+
+<div class="row g-5 mb-5">
+  <div>
+    <h3 class="main_title pb-3 mb-5">Publications</h3>
+    <script async defer src="https://buttons.github.io/buttons.js"></script>
+
+    <div class="mb-4">
+      <button type="button" class="btn btn-outline-primary active me-2 filter-btn" onclick="filterPublications('all', this)">All</button>
+      <button type="button" class="btn btn-outline-primary filter-btn" onclick="filterPublications('first', this)">First Author</button>
+    </div>
+
+<!-- International Conference -->
+    <div class="row g-5 mb-5">
+      <div class="categorybar col-md-2">
+        <h6>International</h6>
+        <i class="fas fa-sync fa-spin"></i>
+      </div>
+      <div class="detail_publication col-md-10">
+        <div class="row g-5 mb-5">
+
+          <div class="pub-item col-lg-4 text-center" data-first-author="false">
+            <img id="publication_image"
+            src="/publications/eccv2026/eccv2026_v1.github.io-main/static/images/eccv2026_figure1.png" 
+            onmouseover="this.src='/publications/eccv2026/eccv2026_v1.github.io-main/static/images/eccv2026_figure2.png'" 
+            onmouseout="this.src='/publications/eccv2026/eccv2026_v1.github.io-main/static/images/eccv2026_figure1.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+          </div>
+          <div class="pub-item col-lg-8" data-first-author="false">
+            <h6><p class="publication_title">Residual-Guided Expert Specialization for Incomplete Multimodal Learning</p></h6>
+            <p class="text-muted">Seunghun Baek, Jihwan Park, <b><u>Jaeyoon Sim</u></b>, Minjae Jeong, Hoseok Lee, Won Hwa Kim (<sup>&#42;</sup>: Equal Contribution)</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> European Conference on Computer Vision <span style="color:rgb(153,255,255)"><b>(ECCV)</b></span>, Malmo, <img class="emoji" title=":france:" alt=":france:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1f8-1f1ea.png" height="20" width="20"> Sweden, 2026</p>
+            <p style="color:rgb(187, 255, 184);"><b>IPIU Outstanding Paper Award - Bronze Prize</b></p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs11_button" aria-expanded="false" aria-controls="abs10_button">Abstract</a>
+              <a href="https://link.springer.com/chapter/" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Paper</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib11_button" aria-expanded="false" aria-controls="bib10_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs11_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                As real-world prediction systems often face missing modalities at inference, incomplete multimodal learning (IML) 
+                remains a practical challenge. While prior methods aim to learn representations robust to missing inputs, representations 
+                from incomplete modalities inevitably deviate from their full-modality counterparts due to missing evidence. To explicitly 
+                leverage these deviations, we propose MARS (Missingness-Aware Residual-guided Specialization), a mixture-of-experts 
+                framework that guides expert specialization based on how representations are reshaped by missingness. By contrasting 
+                task representations derived from incomplete inputs with their complete counterparts during training, we derive a privileged 
+                residual signal that captures this representational gap. The residual signal guides a residual router to assign samples 
+                to the experts specialized for the corresponding deviation patterns. In parallel, a feature router learns to imitate this 
+                routing behavior using only incomplete inputs, enabling deployment without access to full modalities. To mitigate this 
+                train-test router gap, we develop a discrepancy-aware noise regularization that adaptively perturbs the residual router’s 
+                decisions when the feature router deviates, enhancing expert robustness under imperfect imitation. Experiments on multimodal 
+                classification (CASIA-SURF, CREMA-D, UPMC Food-101) and segmentation (MCubeS) under missing scenarios show that MARS 
+                consistently surpasses baselines, while remaining efficient and extensible to diverse backbones and tasks.
+              </div>
+            </div>
+            <div class="collapse" id="bib11_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{baek2026residual,<br>
+                  title={Residual-Guided Expert Specialization for Incomplete Multimodal Learning},<br>
+                  author={Baek, Seunghun and Jihwan Park and Sim, Jaeyoon and Jeong, Minjae and Lee, Hoseok and Kim, Won Hwa},<br>
+                  booktitle={European Conference on Computer Vision},<br>
+                  year={2026}<br>
+                }
+              </div>
+            </div> 
+          </div>
+
+          <div class="pub-item col-lg-4 text-center" data-first-author="false">
+            <img id="publication_image"
+            src="/publications/miccai2026/miccai2026_v2.github.io-main/static/images/miccai2026_figure1.png" 
+            onmouseover="this.src='/publications/miccai2026/miccai2026_v2.github.io-main/static/images/miccai2026_figure2.png'" 
+            onmouseout="this.src='/publications/miccai2026/miccai2026_v2.github.io-main/static/images/miccai2026_figure1.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+          </div>
+          <div class="pub-item col-lg-8" data-first-author="false">
+            <h6><p class="publication_title">Set-Inclusive Uncertainty Modeling for Robust Brain Tumor Segmentation</p></h6>
+            <p class="text-muted">Seunghun Baek<sup>&#42;</sup>, Jihwan Park<sup>&#42;</sup>, <b><u>Jaeyoon Sim</u></b>, Hoseok Lee, Seungjoo Lee, Won Hwa Kim (<sup>&#42;</sup>: Equal Contribution)</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> International Conference on Medical Image Computing and Computer Assisted Intervention <span style="color:rgb(153,255,255)"><b>(MICCAI)</b></span>, Strasbourg, <img class="emoji" title=":france:" alt=":france:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1eb-1f1f7.png" height="20" width="20"> France, 2026</p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs10_button" aria-expanded="false" aria-controls="abs10_button">Abstract</a>
+              <a href="https://link.springer.com/chapter/" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Paper</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib10_button" aria-expanded="false" aria-controls="bib10_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs10_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Multimodal MRI is essential for accurate brain tumor segmentation. However, acquiring all modalities at inference is 
+                often challenging in practice, which causes intrinsic uncertainty due to unavoidable information loss. Without modeling 
+                this uncertainty, existing methods encode incomplete evidence into deterministic representations that appear plausible 
+                but lack reliability. In this regime, we propose a probabilistic representation framework that models representations 
+                as Gaussian distributions, where their mean captures task information and their variance measures uncertainty from 
+                missing evidence. To make variance reflect information deficiency, we regularize the mean from each partial configuration 
+                toward its full-modality counterpart, while scaling the variance with the discrepancy between their aligned means. We 
+                further introduce a set-inclusive strategy that exploits the hierarchical structure of modality subsets and enforces an 
+                ordering constraint to maintain their consistent uncertainty relationships. Extensive experiments on BraTS 2018 and 2020 
+                demonstrate that our approach offers superior performance over baselines across diverse missing-modality scenarios.
+              </div>
+            </div>
+            <div class="collapse" id="bib10_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{baek2026set,<br>
+                  title={Set-Inclusive Uncertainty Modeling for Robust Brain Tumor Segmentation},<br>
+                  author={Baek, Seunghun and Jihwan Park and Sim, Jaeyoon and Lee, Hoseok and Seungjoo Lee and Kim, Won Hwa},<br>
+                  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},<br>
+                  year={2026}<br>
+                }
+              </div>
+            </div> 
+          </div>
+          
+          <div class="col-lg-4 text-center">
+            <img id="publication_image"
+            src="/publications/miccai2026/miccai2026_v1.github.io-main/static/images/miccai2026_figure1.png" 
+            onmouseover="this.src='/publications/miccai2026/miccai2026_v1.github.io-main/static/images/miccai2026_figure2.png'" 
+            onmouseout="this.src='/publications/miccai2026/miccai2026_v1.github.io-main/static/images/miccai2026_figure1.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+            <div style="width: 100px; padding: 2px; border: 3px solid rgb(153, 187, 255); border-radius: 12px; background-color: rgb(0, 0, 0); text-align: center;">1st author</div>
+          </div>
+          <div class="col-lg-8">
+            <h6><p class="publication_title">Spectral-Temporal State Space Modeling on Functional Brain Networks</p></h6>
+            <p class="text-muted"><b><u>Jaeyoon Sim</u></b><sup>&#42;</sup>, Hoseok Lee<sup>&#42;</sup>, Jihwan Park, Seunghun Baek, Yu Zhang, Won Hwa Kim (<sup>&#42;</sup>: Equal Contribution)</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> International Conference on Medical Image Computing and Computer Assisted Intervention <span style="color:rgb(153,255,255)"><b>(MICCAI)</b></span>, Strasbourg, <img class="emoji" title=":france:" alt=":france:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1eb-1f1f7.png" height="20" width="20"> France, 2026</p>
+            <p style="color:rgb(187, 255, 184);"><b>Provisional Accept [~9% Acceptance Rate]</b></p>
+            <p style="color:rgb(187, 255, 184);"><b>Spotlight</b></p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs9_button" aria-expanded="false" aria-controls="abs9_button">Abstract</a>
+              <a href="/publications/miccai2026/miccai2026_v1.github.io-main/index.html" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Project Page</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib9_button" aria-expanded="false" aria-controls="bib9_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs9_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Resting-state fMRI (rs-fMRI) offers a powerful tool for analyzing functional organization in brain for neurodegenerative and 
+                neurodevelopmental disorders. Although graph-based and spatio-temporal models have shown promise, most existing approaches 
+                decouple spatial structure from temporal dynamics or rely on predefined temporal windows, limiting the capacity of spatial 
+                information to directly modulate temporal processing. To address these limitations, we propose a spectral-temporal state space 
+                framework that integrates graph spectral representations with state-space modeling through a spectral-temporal kernel, 
+                enabling window-free and frequency-based temporal modeling. Experiments on three rs-fMRI cohorts with 1,926 subjects demonstrate 
+                that our method consistently outperforms competitive baselines across diverse conditions, including Parkinson’s disease, autism spectrum 
+                disorder, and attention deficit hyperactivity disorder. In addition, we provide interpretable insights into spectral-temporal 
+                patterns of brain dysfunction, advancing the characterization and classification of neurodegenerative and neurodevelopmental disorders.
+              </div>
+            </div>
+            <div class="collapse" id="bib9_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{sim2026spectral,<br>
+                  title={Spectral-Temporal State Space Modeling on Functional Brain Networks},<br>
+                  author={Sim, Jaeyoon and Lee, Hoseok and Park, Jihwan and Baek, Seunghun and Yu Zhang and Kim, Won Hwa},<br>
+                  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},<br>
+                  year={2026}<br>
+                }
+              </div>
+            </div> 
+          </div>
+
+          <div class="col-lg-4 text-center">
+            <img id="publication_image"
+            src="/publications/icml2026/icml2026_v1.github.io-main/static/images/icml2026_figure1.png" 
+            onmouseover="this.src='/publications/icml2026/icml2026_v1.github.io-main/static/images/icml2026_figure2.png'" 
+            onmouseout="this.src='/publications/icml2026/icml2026_v1.github.io-main/static/images/icml2026_figure1.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+            <div style="width: 100px; padding: 2px; border: 3px solid rgb(153, 187, 255); border-radius: 12px; background-color: rgb(0, 0, 0); text-align: center;">1st author</div>
+          </div>
+          <div class="col-lg-8">
+            <h6><p class="publication_title">Learning Multi-Scale Hypergraph for High-Order Brain Connectivity Analysis</p></h6>
+            <p class="text-muted"><b><u>Jaeyoon Sim</u></b>, Soojin Hwang, Seunghun Baek, Guorong Wu, Won Hwa Kim</p>
+            
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> International Conference on Machine Learning <span style="color:rgb(153,255,255)"><b>(ICML)</b></span>, Seoul, <img class="emoji" title=":south korea:" alt=":sourth korea:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1f0-1f1f7.png" height="20" width="20"> South Korea, 2026</p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs8_button" aria-expanded="false" aria-controls="abs8_button">Abstract</a>
+              <a href="/publications/icml2026/icml2026_v1.github.io-main/index.html" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Project Page</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib8_button" aria-expanded="false" aria-controls="bib8_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs8_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Understanding complex interactions between brain regions is critical for early neurodegenerative disease classification such as 
+                Alzheimer’s Disease (AD) and Parkinson’s Disease (PD). While graph-based models are widely used to analyze brain networks, most 
+                existing approaches primarily focus on pairwise interactions between directly connected nodes, limiting their ability to capture 
+                higher-order dependencies across multiple regions. Although hypergraph-based methods have been proposed to model higher-order relations, 
+                many rely on predefined hyperedges or restrict learning to hyperedge weights, reducing flexibility and limiting their capacity to 
+                capture multi-resolution structural patterns. In this regard, we introduce an adaptive multi-scale hyperedge learning framework, i.e., MuHL, 
+                which constructs hierarchical node features and dynamically learns high-order interaction through continuous hyper-edge construction over 
+                multi-resolution graph signals. Extensive experiments on multiple brain network benchmarks demonstrate that MuHL consistently improves 
+                disease classification performance across different stages, and further identifies key regions of interest (ROIs) and their group-wise 
+                interactions from the learned hyperedges that are associated with disease progression, highlighting its potential as a powerful tool 
+                for brain network analysis with neurodegenerative disorders.
+              </div>
+            </div>
+            <div class="collapse" id="bib8_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{sim2026learning,<br>
+                  title={Learning Multi-Scale Hypergraph for High-Order Brain Connectivity Analysis},<br>
+                  author={Sim, Jaeyoon and Hwang, Soojin, and Baek, Seunghun and Wu, Guorong and Kim, Won Hwa},<br>
+                  booktitle={Forty-third International Conference on Machine Learning},<br>
+                  year={2026}
+                }
+              </div>
+            </div> 
+          </div>
+
+          <div class="col-lg-4 text-center">
+            <img id="publication_image"
+            src="/publications/wacv2026/wacv2026_v1.github.io-main/static/images/wacv2026_figure1.png" 
+            onmouseover="this.src='/publications/wacv2026/wacv2026_v1.github.io-main/static/images/wacv2026_figure2.png'" 
+            onmouseout="this.src='/publications/wacv2026/wacv2026_v1.github.io-main/static/images/wacv2026_figure1.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+            <div style="width: 100px; padding: 2px; border: 3px solid rgb(153, 187, 255); border-radius: 12px; background-color: rgb(0, 0, 0); text-align: center;">1st author</div>
+          </div>
+          <div class="col-lg-8">
+            <h6><p class="publication_title">HiMix : Hierarchical Visual-Textual Mixing Network for Lesion Segmentation</p></h6>
+            <p class="text-muted">Soojin Hwang<sup>&#42;</sup>, <b><u>Jaeyoon Sim</u></b><sup>&#42;</sup>, Won Hwa Kim (<sup>&#42;</sup>: Equal Contribution)</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> IEEE/CVF Winter Conference on Applications of Computer Vision <span style="color:rgb(153,255,255)"><b>(WACV)</b></span>, Tucson, <img class="emoji" title=":canada:" alt=":canada:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1fa-1f1f8.png" height="20" width="20"> Arizona, 2026</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 3px 0px 3px; border-radius:20%"><b>W</b></span> MICCAI Workshop on Emerging LLM/LMM Applications in Medical Imaging (MICCAIW-ELAMI), Daejeon, <img class="emoji" title=":south korea:" alt=":sourth korea:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1f0-1f1f7.png" height="20" width="20"> South Korea, 2025</p>
+            <p style="color:rgb(187, 255, 184);"><b>KSIIM Academic Award - Excellence Prize</b></p>
+            <!-- <p style="color:rgb(187, 255, 184);"><b>Provisional Accept [~9% Acceptance Rate]</b></p> -->
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs7_button" aria-expanded="false" aria-controls="abs7_button">Abstract</a>
+              <a href="/publications/wacv2026/wacv2026_v1.github.io-main/index.html" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Project Page</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib7_button" aria-expanded="false" aria-controls="bib7_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs7_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Lesion segmentation is an essential task in medical imaging to support diagnosis and assessment of pathologies.
+                While deep learning models have shown success in various domains, their reliance on large-scale annotated datasets limits 
+                applicability in the medical domain due to labeling cost. To address this issue, recent studies in medical image segmentation 
+                have utilized clinical texts as complementary semantic cues without additional annotations. However, most existing methods 
+                utilize a single textual embedding and fail to capture hierarchical interactions between language and visual features, which 
+                limits their ability to leverage fine-grained cues essential for precise and detailed segmentation. In this regime, we propose 
+                Hierarchical Visual-Textual Mixing Network (HiMix), a novel multi-modal segmentation framework that mixes multi-scale image and 
+                text representations throughout the mask decoding process. HiMix progressively injects hierarchical text embedding, from high-level 
+                semantics to fine-grained spatial details, into corresponding image decoder layers to bridge the modality gap and enhance visual 
+                feature refinement at multiple levels of abstraction. Experiments on the QaTa-COV19, MosMedData+ and Kvasir-SEG datasets demonstrate 
+                that HiMix consistently outperforms uni-modal and multi-modal methods. Furthermore, HiMix exhibits strong generalization to 
+                unstructured textual formats, highlighting its practical applicability in real-world clinical scenarios.
+              </div>
+            </div>
+            <div class="collapse" id="bib7_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{hwang2026himix,<br>
+                  title={HiMix: Hierarchical Visual-Textual Mixing Network for Lesion Segmentation},<br>
+                  author={Hwang, Soojin and Sim, Jaeyoon and Kim, Won Hwa},<br>
+                  booktitle={Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision},<br>
+                  pages={5332--5341},<br>
+                  year={2026}<br>
+                }
+              </div>
+            </div> 
+          </div>
+
+
+          <div class="pub-item col-lg-4 text-center" data-first-author="false">
+            <img id="publication_image"
+            src="/publications/miccai2025/miccai2025_v2.github.io-main/static/images/miccai2025_figure1.png" 
+            onmouseover="this.src='/publications/miccai2025/miccai2025_v2.github.io-main/static/images/miccai2025_figure2.png'" 
+            onmouseout="this.src='/publications/miccai2025/miccai2025_v2.github.io-main/static/images/miccai2025_figure1.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+          </div>
+          <div class="pub-item col-lg-8" data-first-author="false">
+            <h6><p class="publication_title">Spectral Graph Autoregressive Modeling for Conditional Brain Network Augmentation</p></h6>
+            <p class="text-muted">Hayoung Ahn, Seungjoo Lee, <b><u>Jaeyoon Sim</u></b>, Yechan Hwang, Hyuna Cho, Guorong Wu, Won Hwa Kim</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 3px 0px 3px; border-radius:20%"><b>W</b></span> MICCAI Workshop on GRaphs in biomedicAl Image anaLysis <span style="color:rgb(153,255,255)"><b>(MICCAIW-GRAIL)</b></span>, Daejeon, <img class="emoji" title=":south korea:" alt=":sourth korea:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1f0-1f1f7.png" height="20" width="20"> South Korea, 2025</p>
+            <p style="color:rgb(187, 255, 184);"><b>GRAIL Best Paper Award</b></p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs10_button" aria-expanded="false" aria-controls="abs10_button">Abstract</a>
+              <a href="https://link.springer.com/chapter/10.1007/978-3-032-06103-4_20" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Paper</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib10_button" aria-expanded="false" aria-controls="bib10_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs10_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                We present Spectral Graph AutoRegressive (SGAR) model, a novel conditional node signal synthesis method 
+                for brain networks. Unlike conventional generative models, SGAR employs a coarse-to-fine graph generation 
+                strategy in the spectral space: it first predicts low-frequency components that capture the global graph 
+                structure and then progressively refines high-frequency details to encode local feature dependencies. 
+                SGAR leverages Graph Fourier Transform (GFT) to decompose graph signals in the spectral domain and 
+                utilizes a conditional autoregressive transformer to generate spectral components based on disease
+                stage labels. The continuous node signals are subsequently reconstructed via Inverse Graph Fourier 
+                Transform (IGFT), preserving the overall network topology. Applied to the Alzheimer’s Disease 
+                Neuroimaging Initiative (ADNI) dataset, our framework effectively addresses the challenges of data 
+                scarcity and label imbalance by augmenting brain networks with realistic, structured node features. 
+                Experimental results demonstrate that SGAR improves downstream AD classification performance while 
+                maintaining the global structure of brain networks.
+              </div>
+            </div>
+            <div class="collapse" id="bib10_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{ahn2025spectral,<br>
+                  title={Spectral Graph Autoregressive Modeling for Conditional Brain Network Augmentation},<br>
+                  author={Ahn, Hayoung and Lee, Seungjoo and Sim, Jaeyoon and Hwang, Yechan and Cho, Hyuna and Wu, Guorong and Kim, Won Hwa},<br>
+                  booktitle={International Workshop on Reconstruction and Imaging Motion Estimation},<br>
+                  pages={209--218},<br>
+                  year={2025},<br>
+                  organization={Springer}<br>
+                }
+              </div>
+            </div> 
+          </div>
+
+
+          <div class="pub-item col-lg-4 text-center" data-first-author="false">
+            <img id="publication_image"
+            src="/publications/miccai2025/miccai2025_v1.github.io-main/static/images/miccai2025_figure1.png" 
+            onmouseover="this.src='/publications/miccai2025/miccai2025_v1.github.io-main/static/images/miccai2025_figure2.png'" 
+            onmouseout="this.src='/publications/miccai2025/miccai2025_v1.github.io-main/static/images/miccai2025_figure1.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+          </div>
+          <div class="pub-item col-lg-8" data-first-author="false">
+            <h6><p class="publication_title">MNM: Multi-level Neuroimaging Meta-analysis with Hyperbolic Brain-Text Representations</p></h6>
+            <p class="text-muted">Seunghun Baek, Jaejin Lee, <b><u>Jaeyoon Sim</u></b>, Minjae Jung, Won Hwa Kim</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> International Conference on Medical Image Computing and Computer Assisted Intervention <span style="color:rgb(153,255,255)"><b>(MICCAI)</b></span>, Daejeon, <img class="emoji" title=":south korea:" alt=":sourth korea:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1f0-1f1f7.png" height="20" width="20"> South Korea, 2025</p>
+            <p style="color:rgb(187, 255, 184);"><b>Provisional Accept [~9% Acceptance Rate]</b></p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs6_button" aria-expanded="false" aria-controls="abs6_button">Abstract</a>
+              <a href="https://link.springer.com/chapter/10.1007/978-3-032-04927-8_38" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Paper</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib6_button" aria-expanded="false" aria-controls="bib6_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs6_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Various neuroimaging studies suffer from small sample size problem which often limit their reliability. 
+                Meta-analysis addresses this challenge by aggregating findings from different studies to identify consistent 
+                patterns of brain activity. However, traditional approaches based on keyword retrieval or linear mappings 
+                often overlook the rich hierarchical structure in the brain. In this work, we propose a novel framework that 
+                leverages hyperbolic geometry to bridge the gap between neuroscience literature and brain activation maps. 
+                By embedding text from research articles and corresponding brain images into a shared hyperbolic space via 
+                the Lorentz model, our method captures both semantic similarity and hierarchical organization inherent in 
+                neuroimaging data. In the hyperbolic space, our method performs multi-level neuroimaging meta-analysis (MNM) 
+                by 1) aligning brain and text embeddings for semantic correspondence, 2) guiding hierarchy between text and 
+                brain activations, and 3) preserving the hierarchical relationships within brain activation patterns. 
+                Experimental results demonstrate that our model outperforms baselines, offering a robust and interpretable 
+                paradigm of multi-level neuroimaging meta-analysis via hyperbolic brain-text representation.
+              </div>
+            </div>
+            <div class="collapse" id="bib6_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{baek2025mnm,<br>
+                  title={MNM: Multi-level Neuroimaging Meta-analysis with Hyperbolic Brain-Text Representations},<br>
+                  author={Baek, Seunghun and Lee, Jaejin and Sim, Jaeyoon and Jeong, Minjae and Kim, Won Hwa},<br>
+                  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},<br>
+                  pages={397--406},<br>
+                  year={2025},<br>
+                  organization={Springer}<br>
+                  }
+              </div>
+            </div> 
+          </div>
+          
+          <div class="col-lg-4 text-center">
+            <img id="publication_image"
+            src="/publications/miccai2024/miccai2024_v2.github.io-main/static/images/miccai2024_figure.png" 
+            onmouseover="this.src='/publications/miccai2024/miccai2024_v2.github.io-main/static/images/miccai2024_figure2.png'" 
+            onmouseout="this.src='/publications/miccai2024/miccai2024_v2.github.io-main/static/images/miccai2024_figure.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+            <div style="width: 100px; padding: 2px; border: 3px solid rgb(153, 187, 255); border-radius: 12px; background-color: rgb(0, 0, 0); text-align: center;">1st author</div>
+          </div>
+          <div class="col-lg-8">
+            <h6><p class="publication_title">Multi-Modal Graph Neural Network with Transformer-Guided Adaptive Diffusion for Preclinical Alzheimer Classification</p></h6>
+            <p class="text-muted"><b><u>Jaeyoon Sim</u></b>, Minjae Lee, Guorong Wu, Won Hwa Kim</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> International Conference on Medical Image Computing and Computer Assisted Intervention <span style="color:rgb(153,255,255)"><b>(MICCAI)</b></span>, Marrakesh, <img class="emoji" title=":morocco:" alt=":morocco:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1f2-1f1e6.png" height="20" width="20"> Morocco, 2024</p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs5_button" aria-expanded="false" aria-controls="abs5_button">Abstract</a>
+              <a href="/publications/miccai2024/miccai2024_v2.github.io-main/index.html" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Project Page</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib5_button" aria-expanded="false" aria-controls="bib5_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs5_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                The graphical representation of the brain offers critical insights into diagnosing and prognosing neurodegenerative 
+                disease via relationships between regions of interest (ROIs). Despite recent emergence of various Graph Neural Networks 
+                (GNNs) to effectively capture the relational information, there remain inherent limitations in interpreting the brain 
+                networks. Specifically, convolutional approaches ineffectively aggregate information from distant neighborhoods, while 
+                attention-based methods exhibit deficiencies in capturing node-centric information, particularly in retaining critical 
+                characteristics from pivotal nodes. These shortcomings reveal challenges for identifying disease-specific variation 
+                from diverse features from different modalities. In this regards, we propose an integrated framework guiding diffusion 
+                process at each node by a downstream transformer where both short- and long-range properties of graphs are aggregated 
+                via diffusion-kernel and multi-head attention respectively. We demonstrate the superiority of our model by improving 
+                performance of pre-clinical Alzheimer’s disease (AD) classification with various modalities. Also, our model adeptly 
+                identifies key ROIs that are closely associated with the preclinical stages of AD, marking a significant potential 
+                for early diagnosis and prevision of the disease.
+              </div>
+            </div>
+            <div class="collapse" id="bib5_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{sim2024multi,<br>
+                  title={Multi-modal Graph Neural Network with Transformer-Guided Adaptive Diffusion for Preclinical Alzheimer Classification},<br>
+                  author={Sim, Jaeyoon and Lee, Minjae and Wu, Guorong and Kim, Won Hwa},<br>
+                  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},<br>
+                  pages={511--521},<br>
+                  year={2024},<br>
+                  organization={Springer}<br>
+                }
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-lg-4 text-center">
+            <img id="publication_image"
+            src="/publications/miccai2024/miccai2024_v1.github.io-main/static/images/miccai2024_figure.png" 
+            onmouseover="this.src='/publications/miccai2024/miccai2024_v1.github.io-main/static/images/miccai2024_figure2.png'" 
+            onmouseout="this.src='/publications/miccai2024/miccai2024_v1.github.io-main/static/images/miccai2024_figure.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+            <div style="width: 100px; padding: 2px; border: 3px solid rgb(153, 187, 255); border-radius: 12px; background-color: rgb(0, 0, 0); text-align: center;">1st author</div>
+          </div>
+          <div class="col-lg-8">
+            <h6><p class="publication_title">OCL: Ordinal Contrastive Learning for Imputating Features with Progressive Labels</p></h6>
+            <p class="text-muted">Seunghun Baek<sup>&#42;</sup>, <b><u>Jaeyoon Sim</u><sup>&#42;</sup></b>, Guorong Wu, Won Hwa Kim (<sup>&#42;</sup>: Equal Contribution)</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> International Conference on Medical Image Computing and Computer Assisted Intervention <span style="color:rgb(153,255,255)"><b>(MICCAI)</b></span>, Marrakesh, <img class="emoji" title=":morocco:" alt=":morocco:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1f2-1f1e6.png" height="20" width="20"> Morocco, 2024</p>
+            <p style="color:rgb(187, 255, 184);"><b>Provisional Accept [~11% Acceptance Rate]</b></p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs4_button" aria-expanded="false" aria-controls="abs4_button">Abstract</a>
+              <a href="/publications/miccai2024/miccai2024_v1.github.io-main/index.html" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Project Page</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib4_button" aria-expanded="false" aria-controls="bib4_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs4_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Accurately discriminating progressive stages of Alzheimer’s Disease (AD) is crucial for 
+                early diagnosis and prevention. It often involves multiple imaging modalities to understand 
+                the complex pathology of AD, however, acquiring a complete set of images is challenging due 
+                to high cost and burden for subjects. In the end, missing data become inevitable which lead
+                to limited sample-size and decrease in precision in downstream analyses. To tackle this challenge, 
+                we introduce a holistic imaging feature imputation method that enables to leverage diverse imaging 
+                features while retaining all subjects. The proposed method comprises two networks: 1&#41; An encoder to 
+                extract modality-independent embeddings and 2&#41; A decoder to reconstruct the original measures 
+                conditioned on their imaging modalities. The encoder includes a novel ordinal contrastive loss, 
+                which aligns samples in the embedding space according to the progression of AD. We also maximize 
+                modality-wise coherence of embeddings within each subject, in conjunction with domain adversarial 
+                training algorithms, to further enhance alignment between different imaging modalities. The proposed 
+                method promotes our holistic imaging feature imputation across various modalities in the shared 
+                embedding space. In the experiments, we show that our networks deliver favorable results for 
+                statistical analysis and classification against imputation baselines with Alzheimer’s Disease 
+                Neuroimaging Initiative (ADNI) study.
+              </div>
+            </div>
+            <div class="collapse" id="bib4_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{baek2024ocl,<br>
+                  title={OCL: Ordinal Contrastive Learning for Imputating Features with Progressive Labels},<br>
+                  author={Baek, Seunghun and Sim, Jaeyoon and Wu, Guorong and Kim, Won Hwa},<br>
+                  booktitle={International Conference on Medical Image Computing and Computer-Assisted Intervention},<br>
+                  pages={334--344},<br>
+                  year={2024},<br>
+                  organization={Springer}<br>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="pub-item col-lg-4 text-center" data-first-author="false">
+            <img id="publication_image"
+            src="/publications/icml2024/icml2024.github.io-main/static/images/icml2024_figure.png" 
+            onmouseover="this.src='/publications/icml2024/icml2024.github.io-main/static/images/icml2024_figure3.png'" 
+            onmouseout="this.src='/publications/icml2024/icml2024.github.io-main/static/images/icml2024_figure.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+          </div>
+          <div class="pub-item col-lg-8" data-first-author="false">
+            <h6><p class="publication_title">Neurodegenerative Brain Network Classification via Adaptive Diffusion with Temporal Regularization</p></h6>
+            <p class="text-muted">Hyuna Cho, <b><u>Jaeyoon Sim</u></b>, Guorong Wu, Won Hwa Kim</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> International Conference on Machine Learning <span style="color:rgb(153,255,255)"><b>(ICML)</b></span>, Vienna, <img class="emoji" title=":austria:" alt=":austria:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1e6-1f1f9.png" height="20" width="20"> Austria, 2024</p>
+            <p style="color:rgb(187, 255, 184);"><b>BK21 Outstanding Paper Award - Top Excellence Prize</b></p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs3_button" aria-expanded="false" aria-controls="abs3_button">Abstract</a>
+              <a href="/publications/icml2024/icml2024.github.io-main/index.html" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Project Page</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib3_button" aria-expanded="false" aria-controls="bib3_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs3_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Analysis of neurodegenerative diseases on brain connectomes is important in facilitating early 
+                diagnosis and predicting its onset. However, investigation of the progressive and irreversible 
+                dynamics of these diseases remains underexplored in cross-sectional studies as its diagnostic 
+                groups are considered independent. Also, as in many real-world graphs, brain networks exhibit 
+                intricate structures with both homophily and heterophily. To address these challenges, we propose 
+                Adaptive Graph diffusion network with Temporal regularization (AGT). AGT introduces node-wise 
+                convolution to adaptively capture low (i.e., homophily) and high-frequency (i.e., heterophily) 
+                characteristics within an optimally tailored range for each node. Moreover, AGT captures sequential 
+                variations within progressive diagnostic groups with a novel temporal regularization, considering 
+                the relative feature distance between the groups in the latent space. As a result, our proposed 
+                model yields interpretable results at both node-level and group-level. The superiority of our 
+                method is validated on two neurodegenerative disease benchmarks for graph classification: Alzheimer’s 
+                Disease Neuroimaging Initiative (ADNI) and Parkinson’s Progression Markers Initiative (PPMI) datasets.
+              </div>
+            </div>
+            <div class="collapse" id="bib3_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{cho2024choneurodegenerative,<br>
+                  title={Neurodegenerative Brain Network Classification via Adaptive Diffusion with Temporal Regularization},<br>
+                  author={Cho, Hyuna and Sim, Jaeyoon and Wu, Guorong and Kim, Won Hwa},<br>
+                  booktitle={Forty-first International Conference on Machine Learning},<br>
+                  year={2024}
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 text-center">
+            <img id="publication_image"
+            src="/publications/isbi2024/isbi2024.github.io-main/static/images/isbi2024_figure.png" 
+            onmouseover="this.src='/publications/isbi2024/isbi2024.github.io-main/static/images/isbi2024_figure2.png'" 
+            onmouseout="this.src='/publications/isbi2024/isbi2024.github.io-main/static/images/isbi2024_figure.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+            <div style="width: 100px; padding: 2px; border: 3px solid rgb(153, 187, 255); border-radius: 12px; background-color: rgb(0, 0, 0); text-align: center;">1st author</div>
+          </div>
+          <div class="col-lg-8">
+            <h6><p class="publication_title">Modality-Agnostic Style Transfer for Holistic Feature Imputation</p></h6>
+            <p class="text-muted">Seunghun Baek<sup>&#42;</sup>, <b><u>Jaeyoon Sim</u><sup>&#42;</sup></b>, Mustafa Dere, Minjeong Kim, Guorong Wu, Won Hwa Kim (<sup>&#42;</sup>: Equal Contribution)</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> International Symposium on Biomedical Imaging <span style="color:rgb(153,255,255)"><b>(ISBI)</b></span>, Athens, <img class="emoji" title=":greece:" alt=":greece:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1ec-1f1f7.png" height="20" width="20"> Greece, 2024</p>
+            <p style="color:rgb(187, 255, 184);"><b>Oral Presentation</b></p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs2_button" aria-expanded="false" aria-controls="abs2_button">Abstract</a>
+              <a href="/publications/isbi2024/isbi2024.github.io-main/index.html" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Project Page</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib2_button" aria-expanded="false" aria-controls="bib2_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs2_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Characterizing a preclinical stage of Alzheimer’s Disease (AD) via single imaging is difficult as its 
+                early symptoms are quite subtle. Therefore, many neuroimaging studies are curated with various imaging 
+                modalities, e.g., MRI and PET, however, it is often challenging to acquire all of them from all subjects 
+                and missing data become inevitable. In this regards, in this paper, we propose a framework that generates
+                unobserved imaging measures for specific subjects using their existing measures, thereby reducing the need 
+                for additional examinations. Our framework transfers modality-specific style while preserving AD-specific 
+                content. This is done by domain adversarial training that preserves modality-agnostic but AD-specific 
+                information, while a generative adversarial network adds an indistinguishable modality-specific style. 
+                Our proposed framework is evaluated on the Alzheimer’s Disease Neuroimaging Initiative (ADNI) study and 
+                compared with other imputation methods in terms of generated data quality. Small average Cohen’s d < 0.19 
+                between our generated measures and real ones suggests that the synthetic data are practically usable 
+                regardless of their modality type.
+              </div>
+            </div>
+            <div class="collapse" id="bib2_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @INPROCEEDINGS{10635492,<br>
+                  author={Baek, Seunghun and Sim, Jaeyoon and Dere, Mustafa and Kim, Minjeong and Wu, Guorong and Kim, Won Hwa},<br>
+                  booktitle={2024 IEEE International Symposium on Biomedical Imaging (ISBI)},<br>
+                  title={Modality-Agnostic Style Transfer for Holistic Feature Imputation},<br>
+                  year={2024},<br>
+                  volume={},<br>
+                  number={},<br>
+                  pages={1-5},<br>
+                  keywords={Neuroimaging;Training;Magnetic resonance imaging;Imaging;<br>
+                            Estimation;Biomedical measurement;Generative adversarial networks},<br>
+                  doi={10.1109/ISBI56570.2024.10635492}}<br>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 text-center">
+            <img id="publication_image"
+            src="/publications/aaai2024/aaai2024.github.io-main/static/images/aaai2024_figure.png" 
+            onmouseover="this.src='/publications/aaai2024/aaai2024.github.io-main/static/images/aaai2024_figure2.png'" 
+            onmouseout="this.src='/publications/aaai2024/aaai2024.github.io-main/static/images/aaai2024_figure.png'" 
+            class="img-fluid rounded float-center img-thumbnail shadow mb-3" 
+            onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)" alt="Home" width="100%" hieght="100%">
+            <div style="width: 100px; padding: 2px; border: 3px solid rgb(153, 187, 255); border-radius: 12px; background-color: rgb(0, 0, 0); text-align: center;">1st author</div>
+          </div>
+          <div class="col-lg-8">
+            <h6><p class="publication_title">Learning to Approximate Adaptive Kernel Convolution on Graphs</p></h6>
+            <p class="text-muted"><b><u>Jaeyoon Sim</u></b>, Sooyeon Jeon, InJun Choi, Guorong Wu, Won Hwa Kim</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> Association for the Advancement of Artificial Intelligence <span style="color:rgb(153,255,255)"><b>(AAAI)</b></span>, Vancouver, <img class="emoji" title=":canada:" alt=":canada:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1e8-1f1e6.png" height="20" width="20"> Canada, 2024</p></span>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 3px 0px 3px; border-radius:20%"><b>W</b></span> Image Processing and Image Understanding (IPIU), Jeju, <img class="emoji" title=":south korea:" alt=":sourth korea:" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1f0-1f1f7.png" height="20" width="20"> South Korea, 2024</p>
+            <p style="color:rgb(187, 255, 184);"><b>IPIU Outstanding Paper Award - Bronze Prize</b></p>
+            <p style="color:rgb(187, 255, 184);"><b>BK21 Outstanding Paper Award - Excellence Prize</b></p>
+            <p>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#abs1_button" aria-expanded="false" aria-controls="abs1_button">Abstract</a>
+              <a href="/publications/aaai2024/aaai2024.github.io-main/index.html" target="_self" class="btn btn-outline-secondary btn-sm" role="button"> Project Page</a>
+              <a class="btn btn-outline-secondary btn-sm" role="button" data-toggle="collapse" data-target="#bib1_button" aria-expanded="false" aria-controls="bib1_button">BibTeX</a>
+            </p>
+            <div class="collapse" id="abs1_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                Various Graph Neural Networks (GNNs) have been successful in analyzing data in non-Euclidean spaces, 
+                however, they have limitations such as oversmoothing, i.e., information becomes excessively averaged 
+                as the number of hidden layers increases. The issue stems from the intrinsic formulation of conventional 
+                graph convolution where the nodal features are aggregated from a direct neighborhood per layer across 
+                the entire nodes in the graph. As setting different number of hidden layers per node is infeasible, 
+                recent works leverage a diffusion kernel to redefine the graph structure and incorporate information 
+                from farther nodes. Unfortunately, such approaches suffer from heavy diagonalization of a graph Laplacian 
+                or learning a large transform matrix. In this regards, we propose a diffusion learning framework where 
+                the range of feature aggregation is controlled by the scale of a diffusion kernel. For efficient computation, 
+                we derive closed-form derivatives of approximations of the graph convolution with respect to the scale, 
+                so that node-wise range can be adaptively learned.With a downstream classifier, the entire framework is 
+                made trainable in an end-to-end manner. Our model is tested on various standard datasets for node-wise 
+                classification for the state-of-the-art performance, and it is also validated on a real-world brain network 
+                data for graph classifications to demonstrate its practicality for Alzheimer classification.
+              </div>
+            </div>
+            <div class="collapse" id="bib1_button">
+              <div style="border: dashed 2px silver; line-height: 1.0em; background-color:rgb(46, 46, 46); color:white; text-align:justify" class="card card-body">
+                @inproceedings{sim2024learning,<br>
+                  title={Learning to Approximate Adaptive Kernel Convolution on Graphs},<br>
+                  author={Sim, Jaeyoon and Jeon, Sooyeon and Choi, InJun and Wu, Guorong and Kim, Won Hwa},<br>
+                  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},<br>
+                  volume={38},<br>
+                  number={5},<br>
+                  pages={4882--4890},<br>
+                  year={2024}<br>
+                }
+              </div>
+            </div>
+          </div> 
+          
+          
+          
+        </div>
+      </div>
+    </div>
+
+  <!-- International Journal -->
+    <div class="pub-item row g-5 mb-5" data-first-author="false">
+      <div class="categorybar col-md-2">
+        <h6>Domestic</h6>
+        <!-- <i class="fas fa-spinner fa-spin"></i> -->
+      </div>
+      <div class="detail_publication col-md-10">
+        <div class="row g-5 mb-5">
+
+          <div class="pub-item col-lg-4 text-center" data-first-author="false">
+            <img id="publication_image"
+            src="/publications/ieie2023/images/ieie2023_figure.png" class="img-fluid rounded float-center img-thumbnail shadow mb-3" onmouseenter="zoomIn(event)" onmouseleave="zoomOut(event)">
+          </div>
+          <div class="pub-item col-lg-8" data-first-author="false">
+            <h6><p class="publication_title">AI-Driven BGA Solder Joint Failure Detection  of PCB Assembly</h6>
+            <p class="text-muted">Seunghun Baek, <b><u>Jaeyoon Sim</u></b>, Siyeon Park, Cheolung Yang, Songyi Jeon, Jongho Song, Won Hwa Kim</p>
+            <p class="text-muted"><span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> Autumn Annual Conference of the Institute of Electronics and Information Engineers (IEIE), Siheung, South Korea, 2023</p>
+            <!--
+            <p>
+            <a href="/publications/xx.pdf" target="_blank" class="btn btn-outline-secondary btn-sm" role="button"> Paper</a>
+            <a href="/publications/cvpr2023/xx.html" target="_blank" class="btn btn-outline-secondary btn-sm" role="button"> BibTeX</a>
+            <a href="/publications/cvpr2023/CVPR2023_supplementary/xx.html" target="_blank" class="btn btn-outline-secondary btn-sm" role="button"> Supplementary</a>
+            </p>
+            -->
+          </div>
+
+        </div>
+
+      </div>
+
+      <div>
+        <p style="text-align:right">
+        <span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 5px 0px 5px; border-radius:20%"><b>C</b></span> : Conference &nbsp; &nbsp;
+        <span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 7px 0px 7px; border-radius:20%"><b>J</b></span> : Journal &nbsp; &nbsp;
+        <span style="background-color:rgb(187, 255, 184); color:rgb(0, 120, 0); padding: 0px 3px 0px 3px; border-radius:20%"><b>W</b></span> : Workshop 
+        </p>
+      </div>
+    </div>
+  
+  </div>
+</div>
